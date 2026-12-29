@@ -40,9 +40,15 @@ This list is not complete. No public register of quant firms exists, and many sm
 
 Edit `data/firms.csv`, run `python scripts/build.py`, and open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Credits and license
+## License
 
-Code is MIT, data is CC BY 4.0. Sources and their licenses are in [NOTICE.md](NOTICE.md). Firm names are trademarks of their owners, and this project is not affiliated with any of them. A listing is not an endorsement or investment advice.
+Copyright (c) 2026 aryavpatil07-code. All rights reserved.
+
+You are welcome to use the directory, link to it, fork it on GitHub and send pull requests. Please do not republish it, host a copy, or present it as your own project. The full terms are in [LICENSE](LICENSE).
+
+## Credits
+
+Sources and their licenses are in [NOTICE.md](NOTICE.md). Firm names are trademarks of their owners, and this project is not affiliated with any of them. A listing is not an endorsement or investment advice.
 
 ---
 

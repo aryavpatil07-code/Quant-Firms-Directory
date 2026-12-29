@@ -1,21 +1,40 @@
-MIT License
+Quant Firms Directory
+Copyright (c) 2026 aryavpatil07-code. All rights reserved.
 
-Copyright (c) 2026 Quant Firms Directory contributors
+This is not an open source license. The project is public so that people can
+use it and suggest improvements.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+You may, free of charge:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. View this repository, and use the published directory to find firms and
+   their careers pages, for yourself or your work.
+2. Fork this repository on GitHub, as GitHub's Terms of Service allow.
+3. Change your fork in order to propose changes back to this repository, and
+   run its scripts for that purpose.
+4. Link to this repository, or quote a small part of it with a link back.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Without written permission from the copyright holder, you may not:
+
+1. Republish, mirror or host the directory, its dataset, its search page or a
+   substantial part of them, whether changed or unchanged, outside a GitHub
+   fork. This includes publishing a site from a fork.
+2. Present a copy or a modified copy as your own project.
+3. Sell the project or its dataset, or include them in another product,
+   website or dataset.
+4. Remove this notice or the credits in NOTICE.md.
+
+What this license does not cover:
+
+- Individual facts, such as a firm's name or web address. Nobody owns these.
+- Material from other sources listed in NOTICE.md. It stays under its own
+  license, and nothing here limits the rights that license gives you.
+- Rights you have by law, or under GitHub's Terms of Service.
+
+If you contribute, you keep the copyright in your contribution, and you give
+the copyright holder a permanent, worldwide, royalty-free right to use, change,
+publish and relicense it as part of this project.
+
+THE PROJECT IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. THE COPYRIGHT
+HOLDER IS NOT LIABLE FOR ANY CLAIM OR DAMAGE ARISING FROM ITS USE.
+
+To ask for permission, open an issue in this repository.

@@ -1,7 +1,6 @@
 # Sources and licenses
 
-**Code** (`scripts/`, `tests/`, `docs/index.html`): MIT, see [LICENSE](LICENSE).
-**Data** (`data/` and the lists generated from it): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit "Quant Firms Directory contributors".
+Copyright (c) 2026 aryavpatil07-code. All rights reserved. See [LICENSE](LICENSE) for what you may do. That covers this project's own work: the code, the search page, and the selection, labels and arrangement of the directory. It does not cover the sources below.
 
 ## Public data
 
@@ -17,7 +16,7 @@
 | [naveenvhegde/awesome-hedge-funds](https://github.com/naveenvhegde/awesome-hedge-funds) | MIT, © 2021 Naveen | Some hedge fund careers links |
 | [storesignalhq/ats-job-boards](https://github.com/storesignalhq/ats-job-boards) | CC BY 4.0 | Job board address for some firms |
 
-The MIT license text in [LICENSE](LICENSE) also applies to the MIT sources above, under their own copyright lines.
+The full license texts are in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md). Anyone can still get this material from its original source under those terms.
 
 ## Consulted for coverage only
 

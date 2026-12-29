@@ -41,3 +41,7 @@ This writes `data/link_report.csv` with broken links and suggested careers pages
 ## Publish the search page
 
 In the GitHub repo, open Settings, then Pages. Choose "Deploy from a branch", the `main` branch and the `/docs` folder.
+
+## Your contribution
+
+By sending a pull request you confirm that you may share the content, and you agree to the contribution terms in [LICENSE](LICENSE): you keep your copyright, and the project owner may use, change, publish and relicense your contribution as part of this project.
