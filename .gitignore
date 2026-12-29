@@ -1,0 +1,4 @@
+data/link_report.csv
+__pycache__/
+*.pyc
+.DS_Store

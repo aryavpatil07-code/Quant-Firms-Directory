@@ -1,0 +1,23 @@
+name: Add or fix a firm
+description: Suggest a firm, or report a wrong or broken link
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Firm name
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Official website
+    validations:
+      required: true
+  - type: input
+    id: careers
+    attributes:
+      label: Careers page
+  - type: textarea
+    id: notes
+    attributes:
+      label: What should change?

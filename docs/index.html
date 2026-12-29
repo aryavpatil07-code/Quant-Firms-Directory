@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quant firms directory</title>
+<meta name="claude:search" content="A searchable A to Z directory of quant, high-frequency trading and hedge fund firms around the world. Each firm links to its website with its careers page underneath. Pick one of four career tracks to see its focus and core skills, filter by type or country, jump by letter, and star firms to keep a shortlist. A large ruled table on a stone background; also useful as a quant jobs list or HFT careers finder.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#221f1c);--ink:light-dark(#000,#f4f1ec);--soft:light-dark(#57524b,#b0a99f);--rule:light-dark(#cfcac2,#3a3530);--brick:light-dark(#c8371e,#ff7a5f);--on:light-dark(#fff,#171513)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding-block:36px 22px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
+header p{margin:0;max-width:62ch;color:var(--soft)}
+#az{margin-bottom:20px;display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:3px;margin-top:26px;align-items:end}
+#az button{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;height:112px;font-weight:700;font-size:14px;line-height:28px}
+#az i{display:block;background:var(--ink);min-height:2px}
+#az button:hover i{background:var(--brick)}#az button:hover{color:var(--brick)}
+#az button:disabled{opacity:.3;cursor:default}
+@media(max-width:640px){#az{grid-template-columns:repeat(9,minmax(0,1fr));row-gap:6px}#az button{height:62px}}
+</style>
+<header class="wrap">
+  <h1>Quant firms directory</h1>
+  <p><span id="total"></span> quant, trading and hedge fund firms worldwide, A to Z. A firm's name opens its website and the line below opens its careers page. <span id="when"></span></p>
+</header>
+<style>
+#tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border:2px solid var(--ink)}
+#tracks button{display:flex;flex-direction:column;align-items:stretch;text-align:start;border:0;border-inline-start:1px solid var(--rule);background:none;padding:16px 16px 18px;cursor:pointer}
+#tracks button:first-child{border-inline-start:0}
+#tracks button:hover{background:light-dark(#f6f4f0,#2b2723)}
+#tracks button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#tracks button[aria-pressed=true] *{color:inherit;border-color:currentColor}
+#tracks b{font-size:20px;line-height:1.15}
+#tracks .n{color:var(--brick);font-weight:700;margin-top:2px}
+#tracks .f{margin-top:10px;line-height:1.35}
+#tracks .s{color:var(--soft);font-size:15px;line-height:1.4;margin-top:8px;padding-top:8px;border-top:1px solid var(--rule)}
+@media(max-width:860px){#tracks{grid-template-columns:repeat(2,minmax(0,1fr))}#tracks button:nth-child(3){border-inline-start:0}#tracks button:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media(max-width:480px){#tracks{grid-template-columns:minmax(0,1fr)}#tracks button{border-inline-start:0}#tracks button+button{border-top:1px solid var(--rule)}}
+</style>
+<div class="wrap"><div id="tracks" role="group" aria-label="Career tracks"></div><nav id="az" aria-label="Jump to a letter"></nav></div>
+<style>
+#bar{position:sticky;top:0;z-index:2;background:var(--bg);border-block:2px solid var(--ink)}
+#bar .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:10px;padding-block:12px}
+#bar input[type=search],#bar select{width:100%;height:46px;border:1px solid var(--ink);border-radius:0;background:var(--panel);padding:0 12px}
+#opts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
+#opts label{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+#opts input{width:20px;height:20px;accent-color:var(--brick)}
+#count{margin-inline-start:auto;font-weight:700}
+@media(max-width:640px){#bar{position:static}#bar .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#bar input[type=search]{grid-column:1/-1}#count{margin-inline-start:0;width:100%}}
+</style>
+<div id="bar"><div class="wrap">
+  <input type="search" id="q" placeholder="Search firms" aria-label="Search firms" autocomplete="off">
+  <select id="type" aria-label="Type of firm"><option value="">All types</option></select>
+  <select id="country" aria-label="Country"><option value="">All countries</option></select>
+  <div id="opts">
+    <label><input type="checkbox" id="onlyCareers"> Has careers page</label>
+    <label><input type="checkbox" id="onlyStar"> My shortlist</label>
+    <label><input type="checkbox" id="confirmed"> Hide firms not confirmed as quant</label>
+    <span id="count" role="status"></span>
+  </div>
+</div></div>
+<style>
+main{padding-block:22px 40px}
+section{background:var(--panel);margin-bottom:18px;scroll-margin-top:130px;border-top:3px solid var(--ink)}
+h2{margin:0;padding:12px 18px 4px;font-size:32px;line-height:1.1}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,.7fr);gap:0 12px;align-items:start;padding:10px 18px 10px 8px;border-top:1px solid var(--rule)}
+li:first-child{border-top:0}
+.star{width:44px;height:44px;border:0;background:none;cursor:pointer;padding:10px}
+.star svg{width:24px;height:24px;display:block;fill:none;stroke:var(--soft);stroke-width:1.6}
+.star[aria-pressed=true] svg{fill:var(--brick);stroke:var(--brick)}
+.name{font-weight:700;font-size:18px;text-decoration:none;overflow-wrap:anywhere}.name:hover{text-decoration:underline}
+.job{display:block;width:fit-content;padding-block:3px;color:var(--brick);font-weight:500;text-underline-offset:3px}
+.none{color:var(--soft);font-weight:400}
+small{font-size:14px;color:var(--soft)}
+.meta strong{color:var(--ink);font-weight:500}
+.meta{padding-top:3px;line-height:1.4;color:var(--soft);font-size:15px}
+#empty{background:var(--panel);padding:32px 18px}
+#empty button,#more button{height:46px;padding:0 18px;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+@media(max-width:640px){section{scroll-margin-top:8px}li{grid-template-columns:44px minmax(0,1fr);padding-inline:4px 14px}.meta{grid-column:2;padding-top:0;font-size:14px}}
+footer{border-top:2px solid var(--ink);padding-block:22px 48px;color:var(--soft);font-size:15px}
+footer p{max-width:75ch;margin:0 0 8px}
+</style>
+<main class="wrap">
+  <div id="list"></div>
+  <div id="empty" hidden><p>No firm matches these filters.</p><button type="button" id="reset">Clear filters</button></div>
+</main>
+<footer class="wrap">
+  <p>"Quant not confirmed" means the firm looks like a hedge fund or trading adviser from its SEC filing or website, but the site did not clearly say it invests systematically. "Not auto-confirmed" means the careers link could not be opened by the automatic check. The list is not complete, and countries are filled in by hand.</p>
+  <p>Data: CC BY 4.0, with sources from SEC Form ADV filings (public data, partly via specstream, MIT), Kadoa quant-jobs (MIT), adrische/quant-jobs-zurich (MIT), awesome-hedge-funds (MIT) and storesignalhq/ats-job-boards (CC BY 4.0). Not affiliated with any firm listed. Not investment advice.</p>
+</footer>
+<script src="firms.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const LET=['0-9',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+const OTHER=TYPES.length-1;
+const trackOf=TYPES.map(t=>TRACKS.findIndex(k=>k.types.includes(t)));
+let track=-1;
+const KEY='quant-firms-shortlist';
+let stars=new Set();
+try{stars=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const firms=FIRMS.map(([name,site,job,type,country,status])=>{
+  const k=fold(name).replace(/^the /,'').replace(/[^0-9a-z]/g,'')[0]||'0';
+  return {name,site,job,type,country,status,key:fold(name+' '+country+' '+new URL(site).host),letter:/[a-z]/.test(k)?k.toUpperCase():'0-9'};
+});
+$('total').textContent=firms.length.toLocaleString('en');
+$('tracks').innerHTML=TRACKS.map((k,i)=>`<button type="button" id="track-${i}" data-i="${i}" aria-pressed="false"><b>${esc(k.name)}</b><span class="n">${firms.filter(f=>trackOf[f.type]===i).length} firms</span><span class="f">${esc(k.focus)}</span><span class="s">${esc(k.skills.join(', '))}</span></button>`).join('');
+$('when').textContent='Links last checked '+new Date(CHECKED+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'.';
+$('type').insertAdjacentHTML('beforeend',TYPES.map((t,i)=>`<option value="${i}">${esc(t)}</option>`).join(''));
+$('country').insertAdjacentHTML('beforeend',[...new Set(firms.map(f=>f.country).filter(Boolean))].sort().map(c=>`<option>${esc(c)}</option>`).join(''));
+const search=n=>'https://www.linkedin.com/jobs/search/?keywords='+encodeURIComponent('"'+n.replace(/\s*\(.*?\)/g,'')+'"');
+const row=f=>`<li><button class="star" type="button" data-n="${esc(f.name)}" aria-pressed="${stars.has(f.name)}" aria-label="Shortlist ${esc(f.name)}"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg></button><div><a class="name" href="${esc(f.site)}" target="_blank" rel="noopener">${esc(f.name)}</a>${f.job?`<a class="job" href="${esc(f.job)}" target="_blank" rel="noopener">Careers page</a>${f.status==='listed'?'<small>Not auto-confirmed</small>':''}`:`<a class="job none" href="${esc(search(f.name))}" target="_blank" rel="noopener">No careers page found. Search LinkedIn jobs</a>`}</div><div class="meta">${trackOf[f.type]<0?esc(TYPES[f.type]):`<strong>${esc(TRACKS[trackOf[f.type]].name)}</strong><br>${esc(TYPES[f.type])}`}</div><div class="meta">${esc(f.country)}</div></li>`;
+function draw(){
+  const words=fold($('q').value).split(/\s+/).filter(Boolean),t=$('type').value,c=$('country').value;
+  const hit=firms.filter(f=>words.every(w=>f.key.includes(w))&&(t===''||f.type===+t)&&(track<0||trackOf[f.type]===track)&&(!$('confirmed').checked||f.type!==OTHER)&&(!c||f.country===c)&&(!$('onlyCareers').checked||f.job)&&(!$('onlyStar').checked||stars.has(f.name)));
+  const by={};for(const f of hit)(by[f.letter]??=[]).push(f);
+  const top=Math.max(1,...LET.map(l=>by[l]?.length||0));
+  $('az').innerHTML=LET.map(l=>{const n=by[l]?.length||0;return `<button type="button" data-l="${l}" ${n?'':'disabled'} aria-label="${l}, ${n} firms"><i style="height:${n/top*100}%"></i>${l==='0-9'?'#':l}</button>`}).join('');
+  $('list').innerHTML=LET.filter(l=>by[l]).map(l=>`<section id="letter-${l}"><h2>${l}</h2><ul>${by[l].map(row).join('')}</ul></section>`).join('');
+  $('empty').hidden=hit.length>0;
+  $('count').textContent=hit.length.toLocaleString('en')+(hit.length===1?' firm':' firms');
+}
+$('az').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$('letter-'+b.dataset.l)?.scrollIntoView()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;const n=b.dataset.n;stars.has(n)?stars.delete(n):stars.add(n);b.setAttribute('aria-pressed',stars.has(n));try{localStorage.setItem(KEY,JSON.stringify([...stars]))}catch(e){}if($('onlyStar').checked)draw()});
+const pick=i=>{track=track===i?-1:i;for(const b of $('tracks').children)b.setAttribute('aria-pressed',+b.dataset.i===track);if(track>=0&&$('type').value!==''&&trackOf[+$('type').value]!==track)$('type').value='';draw()};
+$('tracks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+let wait;$('q').addEventListener('input',()=>{clearTimeout(wait);wait=setTimeout(draw,120)});
+for(const id of['type','country','onlyCareers','onlyStar','confirmed'])$(id).addEventListener('change',draw);
+$('reset').addEventListener('click',()=>{for(const id of['q','type','country'])$(id).value='';for(const id of['onlyCareers','onlyStar','confirmed'])$(id).checked=false;track=-1;for(const b of $('tracks').children)b.setAttribute('aria-pressed',false);draw()});
+draw();
+}
+</script>
+</body>
+</html>

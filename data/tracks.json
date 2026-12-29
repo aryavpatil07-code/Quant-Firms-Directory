@@ -1,0 +1,26 @@
+[
+  {
+    "name": "HFT / Market Makers",
+    "focus": "Latency, execution, pricing accuracy",
+    "skills": ["C++", "Rust", "FPGAs", "Linux kernel bypass", "Probability", "Game theory"],
+    "types": ["Prop trading / market maker", "Crypto market maker"]
+  },
+  {
+    "name": "Quant Hedge Funds",
+    "focus": "Predictive signals and alpha research",
+    "skills": ["Python", "C++", "ML / deep learning", "Time-series stats", "Alternative data"],
+    "types": ["Systematic hedge fund", "Volatility / options fund", "CTA / managed futures", "Multi-strategy hedge fund", "Crypto fund"]
+  },
+  {
+    "name": "Asset Managers",
+    "focus": "Portfolio construction and risk control",
+    "skills": ["Factor models", "Convex optimization", "Econometrics"],
+    "types": ["Asset manager", "Sovereign / pension fund"]
+  },
+  {
+    "name": "Bank Strats / QR",
+    "focus": "Derivatives pricing and client execution",
+    "skills": ["Stochastic calculus", "PDEs", "Monte Carlo", "C++ / Python"],
+    "types": ["Bank"]
+  }
+]
